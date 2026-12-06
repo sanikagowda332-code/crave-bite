@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crave Bite — Food Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">Crave Bite<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#register">Register</a>
+      <a href="#order">Your order <b id="cart-count">0</b></a>
+    </nav>
+  </header>
+
+  <div class="offer-banner">
+    <span>✳</span>
+    <p><strong>FIRST BITE, 20% OFF!</strong> Use code <b>CRAVEBITE20</b></p>
+    <button id="copy-coupon" type="button">Copy code</button>
+    <small id="coupon-message" aria-live="polite"></small>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FRESH FOOD · BIG FLAVOURS</p>
+        <h1>Pick a craving.<br><em>Make it a bite.</em></h1>
+        <p>Pizza, burgers, bowls, and more—made fresh and ready to order.</p>
+        <a class="button" href="#menu">Explore the menu ↓</a>
+        <p class="delivery-note">◷ &nbsp;Freshly made · Ready in 25–35 min</p>
+      </div>
+      <img class="hero-food"
+        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85"
+        alt="Colourful bowl of fresh food">
+      <span class="hero-sticker">GOOD<br>MOOD<br>FOOD ✳</span>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <p class="eyebrow">MADE FRESH FOR YOU</p>
+      <h2>Pick your favourite<span>.</span></h2>
+      <p class="section-note">Add a dish to your basket. Your first order gets 20% off!</p>
+
+      <div class="food-grid">
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=700&q=80" alt="Garden pizza">
+          <p class="food-type">✳ FAN FAVOURITE</p>
+          <h3>Garden Pizza</h3>
+          <p class="description">Tomato, cheese, and fresh basil.</p>
+          <div class="food-bottom"><strong>₹349</strong><button class="add-button" data-name="Garden Pizza" data-price="349">Add +</button></div>
+        </article>
+
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80" alt="Crispy chicken burger">
+          <p class="food-type">★ BESTSELLER</p>
+          <h3>Big Bite Burger</h3>
+          <p class="description">Crispy chicken and special sauce.</p>
+          <div class="food-bottom"><strong>₹429</strong><button class="add-button" data-name="Big Bite Burger" data-price="429">Add +</button></div>
+        </article>
+
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Grilled paneer bowl">
+          <p class="food-type">🌿 VEGGIE PICK</p>
+          <h3>Smoky Paneer Bowl</h3>
+          <p class="description">Grilled paneer, rice, tangy chutney.</p>
+          <div class="food-bottom"><strong>₹329</strong><button class="add-button" data-name="Smoky Paneer Bowl" data-price="329">Add +</button></div>
+        </article>
+
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80" alt="Golden French fries">
+          <p class="food-type">✳ CRUNCH TIME</p>
+          <h3>Crispy Fries</h3>
+          <p class="description">Golden fries, seasoned just right.</p>
+          <div class="food-bottom"><strong>₹149</strong><button class="add-button" data-name="Crispy Fries" data-price="149">Add +</button></div>
+        </article>
+
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Fresh noodles and vegetables">
+          <p class="food-type">✦ KITCHEN PICK</p>
+          <h3>Chilli Noodles</h3>
+          <p class="description">Wok-tossed noodles, veggies, chilli.</p>
+          <div class="food-bottom"><strong>₹279</strong><button class="add-button" data-name="Chilli Noodles" data-price="279">Add +</button></div>
+        </article>
+
+        <article class="food-card">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" alt="Ice cream dessert">
+          <p class="food-type">♥ SOMETHING SWEET</p>
+          <h3>Choco Sundae</h3>
+          <p class="description">Chocolate, vanilla, and crunchy bits.</p>
+          <div class="food-bottom"><strong>₹189</strong><button class="add-button" data-name="Choco Sundae" data-price="189">Add +</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="register" class="register-section">
+      <p class="eyebrow">JOIN THE CRAVE BITE CLUB</p>
+      <h2>Good bites start here.</h2>
+      <p>Create an account to join the club.</p>
+      <form id="register-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required minlength="2">
+
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="password">Create a password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8">
+
+        <button class="button" type="submit">Register ↗</button>
+        <p id="register-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="order" class="order-section">
+      <div>
+        <p class="eyebrow">YOUR CRAVE BITE ORDER</p>
+        <h2>Your basket</h2>
+      </div>
+      <div id="cart-items"><p class="empty-cart">Your basket is empty. Add something delicious!</p></div>
+      <div class="coupon-row">
+        <label for="coupon">Discount code</label>
+        <div><input id="coupon" placeholder="Enter CRAVEBITE20"><button id="apply-coupon" type="button">Apply</button></div>
+        <small id="discount-message" aria-live="polite"></small>
+      </div>
+      <div class="totals">
+        <p>Subtotal <strong id="subtotal">₹0</strong></p>
+        <p>Discount <strong id="discount">₹0</strong></p>
+        <p class="grand-total">Total <strong id="total">₹0</strong></p>
+      </div>
+      <form id="order-form">
+        <label for="delivery-name">Your name</label>
+        <input id="delivery-name" name="deliveryName" required minlength="2">
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" required pattern="[0-9+() -]{10,15}" placeholder="10-digit mobile number">
+        <label for="address">Delivery address</label>
+        <textarea id="address" name="address" rows="3" required></textarea>
+        <button class="button" type="submit">Place demo order ↗</button>
+        <p id="order-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">Crave Bite<span>.</span></a>
+    <p>Fresh food. Happy bites.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
